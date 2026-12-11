@@ -1,0 +1,78 @@
+# Atlas (Caso A) - Evaluación Final Transversal ISY1102
+# Tres contenedores: base de datos, backend y frontend.
+#
+#   cp .env.example .env          (Windows: copy .env.example .env) y cambiar las contraseñas
+#   docker compose up -d --build
+#   docker compose ps             -> atlas-db, atlas-backend y atlas-frontend en estado "healthy"
+#
+#   Aplicación web:  http://localhost:8080
+#   API (/docs):     http://localhost:8080/docs   o directo al backend: http://localhost:8081/docs
+#
+#   Detener:         docker compose down        (agregar -v para borrar también la base de datos)
+
+name: atlas
+
+services:
+  atlas-db:
+    image: mysql:8.4
+    container_name: atlas-db
+    environment:
+      MYSQL_DATABASE: atlas
+      MYSQL_USER: ${ATLAS_DB_USUARIO:-atlas}
+      MYSQL_PASSWORD: ${ATLAS_DB_PASSWORD:?Defina ATLAS_DB_PASSWORD en el archivo .env}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Defina MYSQL_ROOT_PASSWORD en el archivo .env}
+      TZ: America/Santiago
+    # Sin puertos publicados: la base solo es accesible desde la red interna de Docker.
+    volumes:
+      - atlas_datos:/var/lib/mysql
+    healthcheck:
+      # Usa TCP con el usuario de la aplicación: solo responde cuando la inicialización terminó.
+      test: ["CMD-SHELL", "mysql -h 127.0.0.1 -u$$MYSQL_USER -p$$MYSQL_PASSWORD -e 'SELECT 1' atlas > /dev/null 2>&1"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+    restart: unless-stopped
+    networks:
+      - atlas
+
+  atlas-backend:
+    build: ./BACKEND
+    image: atlas-backend:2.0.0
+    container_name: atlas-backend
+    depends_on:
+      atlas-db:
+        condition: service_healthy
+    environment:
+      ATLAS_DB_URL: jdbc:mysql://atlas-db:3306/atlas?sslMode=REQUIRED&serverTimezone=UTC
+      ATLAS_DB_USUARIO: ${ATLAS_DB_USUARIO:-atlas}
+      ATLAS_DB_PASSWORD: ${ATLAS_DB_PASSWORD}
+      ATLAS_JWT_SECRET: ${ATLAS_JWT_SECRET:-}
+      ATLAS_ADMIN_PASSWORD: ${ATLAS_ADMIN_PASSWORD:-Admin#Atlas2026}
+      ATLAS_EDITOR_PASSWORD: ${ATLAS_EDITOR_PASSWORD:-Editor#Atlas2026}
+      ATLAS_DATOS_DEMO: ${ATLAS_DATOS_DEMO:-true}
+    ports:
+      - "${ATLAS_PUERTO_API:-8081}:8080"
+    restart: unless-stopped
+    networks:
+      - atlas
+
+  atlas-frontend:
+    build: ./FRONTEND
+    image: atlas-frontend:2.0.0
+    container_name: atlas-frontend
+    depends_on:
+      atlas-backend:
+        condition: service_healthy
+    ports:
+      - "${ATLAS_PUERTO_WEB:-8080}:8080"
+    restart: unless-stopped
+    networks:
+      - atlas
+
+volumes:
+  atlas_datos:
+
+networks:
+  atlas:
+    name: atlas-red

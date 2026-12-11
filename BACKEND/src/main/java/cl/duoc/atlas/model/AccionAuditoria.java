@@ -1,0 +1,18 @@
+package cl.duoc.atlas.model;
+
+/** Acciones que quedan en el registro de auditoría (RF-6, ISO/IEC 27001 A.8.15). */
+public enum AccionAuditoria {
+  LOGIN_EXITOSO,
+  LOGIN_FALLIDO,
+  LOGIN_BLOQUEADO,
+  LOGOUT,
+  CREAR_USUARIO,
+  ACTIVAR_USUARIO,
+  DESACTIVAR_USUARIO,
+  CREAR_CLIENTE,
+  EDITAR_CLIENTE,
+  ELIMINAR_CLIENTE,
+  CREAR_CONTRATO,
+  EDITAR_CONTRATO,
+  ELIMINAR_CONTRATO
+}

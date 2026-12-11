@@ -1,0 +1,26 @@
+target/
+
+### IDE ###
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+
+### OS ###
+.DS_Store
+
+### Logs ###
+*.log
+
+### SonarQube ###
+.scannerwork/
+
+### Local ###
+.env
+
+# Reportes generados por el pipeline
+sonar-*.json
+snyk-report.json
+trivy-report.*

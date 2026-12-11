@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Atlas: listado, búsqueda y registro de clientes.">
+    <title>Atlas · Clientes</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+
+<nav class="navbar navbar-dark barra-atlas" aria-label="Navegación principal">
+    <div class="container-fluid px-3 gap-2">
+        <a class="navbar-brand" href="/clientes.html">Atlas</a>
+        <ul class="navbar-nav flex-row flex-wrap gap-3 me-auto">
+            <li class="nav-item"><a id="nav-clientes" class="nav-link active" aria-current="page" href="/clientes.html">Clientes</a></li>
+            <li class="nav-item solo-admin" hidden><a id="nav-usuarios" class="nav-link" href="/usuarios.html">Usuarios</a></li>
+            <li class="nav-item solo-admin" hidden><a id="nav-auditoria" class="nav-link" href="/auditoria.html">Auditoría</a></li>
+        </ul>
+        <div class="d-flex align-items-center flex-wrap gap-3 text-white">
+            <span>Usuario: <strong id="usuario-actual"></strong></span>
+            <span>Rol: <strong id="rol-actual"></strong></span>
+            <button id="btn-salir" type="button" class="btn btn-outline-light">Cerrar sesión</button>
+        </div>
+    </div>
+</nav>
+
+<main class="container py-4">
+    <h1 class="mb-3">Clientes</h1>
+
+    <div id="mensaje" class="mensaje alert" role="alert" aria-live="polite" hidden></div>
+
+    <section aria-labelledby="titulo-busqueda" class="card mb-4">
+        <div class="card-body">
+            <h2 id="titulo-busqueda" class="h4">Buscar</h2>
+            <form id="form-buscar" class="row g-3 align-items-end" role="search">
+                <div class="col-md-9">
+                    <label for="filtro" class="form-label">Nombre del cliente</label>
+                    <input id="filtro" name="filtro" type="search" class="form-control" maxlength="100">
+                </div>
+                <div class="col-md-3">
+                    <button id="btn-buscar" type="submit" class="btn btn-primary w-100">Buscar</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <section aria-labelledby="titulo-listado" class="card mb-4">
+        <div class="card-body">
+            <h2 id="titulo-listado" class="h4">Listado</h2>
+            <div class="table-responsive">
+                <table id="tabla-clientes" class="table table-striped align-middle">
+                    <caption class="visually-hidden">Clientes registrados</caption>
+                    <thead>
+                    <tr>
+                        <th scope="col">Nombre</th>
+                        <th scope="col">RUT</th>
+                        <th scope="col">Correo</th>
+                        <th scope="col">Teléfono</th>
+                        <th scope="col">Acciones</th>
+                    </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+            <p id="sin-resultados" class="nota" hidden>No se encontraron clientes.</p>
+            <div class="d-flex align-items-center gap-3">
+                <button id="btn-anterior" type="button" class="btn btn-outline-secondary">Anterior</button>
+                <span id="info-pagina" aria-live="polite"></span>
+                <button id="btn-siguiente" type="button" class="btn btn-outline-secondary">Siguiente</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solo visible para ADMIN (RB-7). El backend igual rechaza con 403 al EDITOR. -->
+    <section id="seccion-nuevo" aria-labelledby="titulo-nuevo" class="card mb-4" hidden>
+        <div class="card-body">
+            <h2 id="titulo-nuevo" class="h4">Registrar cliente</h2>
+            <div id="mensaje-form" class="mensaje alert" role="alert" aria-live="assertive" hidden></div>
+            <form id="form-cliente" novalidate>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label for="rut" class="form-label">RUT</label>
+                        <input id="rut" name="rut" type="text" class="form-control" placeholder="12.345.678-5" maxlength="12" required>
+                        <span id="error-rut" class="error-campo"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="nombre" class="form-label">Nombre o razón social</label>
+                        <input id="nombre" name="nombre" type="text" class="form-control" maxlength="100" required>
+                        <span id="error-nombre" class="error-campo"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="email" class="form-label">Correo</label>
+                        <input id="email" name="email" type="email" class="form-control" maxlength="120" required>
+                        <span id="error-email" class="error-campo"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="telefono" class="form-label">Teléfono</label>
+                        <input id="telefono" name="telefono" type="tel" class="form-control" placeholder="+56912345678" maxlength="13" required>
+                        <span id="error-telefono" class="error-campo"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="direccion" class="form-label">Dirección</label>
+                        <input id="direccion" name="direccion" type="text" class="form-control" maxlength="150" required>
+                        <span id="error-direccion" class="error-campo"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="descripcion" class="form-label">Descripción (opcional)</label>
+                        <input id="descripcion" name="descripcion" type="text" class="form-control" maxlength="255">
+                        <span id="error-descripcion" class="error-campo"></span>
+                    </div>
+                </div>
+                <button id="btn-guardar" type="submit" class="btn btn-primary mt-3">Guardar cliente</button>
+            </form>
+        </div>
+    </section>
+</main>
+
+<!-- Confirmación de eliminación (RB-4: eliminar exige confirmar) -->
+<dialog id="dialogo-confirmar" aria-labelledby="titulo-confirmar">
+    <h2 id="titulo-confirmar" class="h4">Confirmar eliminación</h2>
+    <p>¿Desea eliminar al cliente <strong id="nombre-eliminar"></strong>? Sus datos se conservan
+        en el sistema, pero dejará de aparecer en el listado.</p>
+    <div class="d-flex gap-3 justify-content-end">
+        <button id="btn-cancelar-eliminar" type="button" class="btn btn-outline-secondary">Cancelar</button>
+        <button id="btn-confirmar-eliminar" type="button" class="btn btn-danger">Sí, eliminar</button>
+    </div>
+</dialog>
+
+<script src="/js/api.js"></script>
+<script src="/js/clientes.js"></script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Atlas: contratos de un cliente con su estado.">
+    <title>Atlas · Contratos</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+
+<nav class="navbar navbar-dark barra-atlas" aria-label="Navegación principal">
+    <div class="container-fluid px-3 gap-2">
+        <a class="navbar-brand" href="/clientes.html">Atlas</a>
+        <ul class="navbar-nav flex-row flex-wrap gap-3 me-auto">
+            <li class="nav-item"><a id="nav-clientes" class="nav-link" href="/clientes.html">Clientes</a></li>
+            <li class="nav-item solo-admin" hidden><a id="nav-usuarios" class="nav-link" href="/usuarios.html">Usuarios</a></li>
+            <li class="nav-item solo-admin" hidden><a id="nav-auditoria" class="nav-link" href="/auditoria.html">Auditoría</a></li>
+        </ul>
+        <div class="d-flex align-items-center flex-wrap gap-3 text-white">
+            <span>Usuario: <strong id="usuario-actual"></strong></span>
+            <span>Rol: <strong id="rol-actual"></strong></span>
+            <button id="btn-salir" type="button" class="btn btn-outline-light">Cerrar sesión</button>
+        </div>
+    </div>
+</nav>
+
+<main class="container py-4">
+    <p><a id="btn-volver" class="btn btn-outline-secondary" href="/clientes.html">← Volver a clientes</a></p>
+    <h1 class="mb-1">Contratos de <span id="nombre-cliente">…</span></h1>
+    <p class="nota">RUT: <span id="rut-cliente"></span></p>
+
+    <div id="mensaje" class="mensaje alert" role="alert" aria-live="polite" hidden></div>
+
+    <section class="card mb-4" aria-labelledby="titulo-contratos">
+        <div class="card-body">
+            <h2 id="titulo-contratos" class="h4">Listado de contratos</h2>
+            <div class="table-responsive">
+                <table id="tabla-contratos" class="table table-striped align-middle">
+                    <caption class="visually-hidden">Contratos del cliente con su estado</caption>
+                    <thead>
+                    <tr>
+                        <th scope="col">Título</th>
+                        <th scope="col">Inicio</th>
+                        <th scope="col">Término</th>
+                        <th scope="col">Monto</th>
+                        <th scope="col">Estado</th>
+                    </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+            <p id="sin-contratos" class="nota" hidden>El cliente no tiene contratos registrados.</p>
+            <p class="nota mb-0">Estados: <strong>ACTIVO</strong> (vigente), <strong>POR VENCER</strong>
+                (faltan 30 días o menos) y <strong>EXPIRADO</strong> (fecha de término cumplida).</p>
+        </div>
+    </section>
+
+    <!-- Solo visible para ADMIN (RB-7). RB-5 y RB-6 los valida el backend. -->
+    <section id="seccion-nuevo-contrato" class="card mb-4" aria-labelledby="titulo-nuevo-contrato" hidden>
+        <div class="card-body">
+            <h2 id="titulo-nuevo-contrato" class="h4">Registrar contrato</h2>
+            <div id="mensaje-form-contrato" class="mensaje alert" role="alert" aria-live="assertive" hidden></div>
+            <form id="form-contrato" novalidate>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label for="titulo" class="form-label">Título</label>
+                        <input id="titulo" name="titulo" type="text" class="form-control" maxlength="120" required>
+                        <span id="error-titulo" class="error-campo"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="monto" class="form-label">Monto total (CLP)</label>
+                        <input id="monto" name="monto" type="number" class="form-control" min="1" step="1" required>
+                        <span id="error-monto" class="error-campo"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="fechaInicio" class="form-label">Fecha de inicio</label>
+                        <input id="fechaInicio" name="fechaInicio" type="date" class="form-control" required>
+                        <span id="error-fechaInicio" class="error-campo"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="fechaTermino" class="form-label">Fecha de término</label>
+                        <input id="fechaTermino" name="fechaTermino" type="date" class="form-control" required>
+                        <span id="error-fechaTermino" class="error-campo"></span>
+                    </div>
+                    <div class="col-12">
+                        <label for="descripcion" class="form-label">Descripción (opcional)</label>
+                        <input id="descripcion" name="descripcion" type="text" class="form-control" maxlength="500">
+                        <span id="error-descripcion" class="error-campo"></span>
+                    </div>
+                </div>
+                <button id="btn-guardar-contrato" type="submit" class="btn btn-primary mt-3">Guardar contrato</button>
+            </form>
+        </div>
+    </section>
+</main>
+
+<script src="/js/api.js"></script>
+<script src="/js/contratos.js"></script>
+</body>
+</html>

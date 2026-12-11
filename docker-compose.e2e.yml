@@ -1,0 +1,80 @@
+# Suite E2E de Atlas: Cucumber + Selenium + OWASP ZAP sobre los 3 contenedores.
+# Se combina con docker-compose.yml (agrega ZAP, Selenium y el contenedor de pruebas).
+#
+# Partir siempre con la base limpia (el escaneo activo de ZAP modifica datos):
+#   docker compose -f docker-compose.yml -f docker-compose.e2e.yml down -v
+#
+# Ejecutar todo:
+#   docker compose -f docker-compose.yml -f docker-compose.e2e.yml up --build --abort-on-container-exit --exit-code-from e2e-tests
+#
+# Solo los escenarios de seguridad (PowerShell: $env:TAGS="@seguridad"):
+#   TAGS=@seguridad docker compose -f docker-compose.yml -f docker-compose.e2e.yml up --build --abort-on-container-exit --exit-code-from e2e-tests
+#
+# Sin escaneo activo de ZAP (más rápido, solo pasivo): ZAP_ESCANEO_ACTIVO=false
+# Ver el navegador en vivo: http://localhost:7900 (contraseña: secret)
+#
+# Resultados (quedan en E2E/target):
+#   cucumber-report/cucumber.html   reporte de Cucumber con capturas
+#   evidencias/capturas/*.png       una captura por escenario (<uc>_<caso>_<nombre>_<OK|FALLA>)
+#   evidencias/zap/zap-report.html  reporte de OWASP ZAP (pasivo + activo autenticado)
+#   evidencias/zap/zap-alerts.json  alertas de ZAP en JSON
+
+services:
+  zap:
+    image: zaproxy/zap-stable
+    container_name: atlas-zap
+    command: >
+      zap.sh -daemon -host 0.0.0.0 -port 8090
+      -config api.disablekey=true
+      -config api.addrs.addr.name=.*
+      -config api.addrs.addr.regex=true
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs http://localhost:8090/JSON/core/view/version/ || exit 1"]
+      interval: 5s
+      timeout: 3s
+      retries: 40
+    networks:
+      - atlas
+
+  selenium:
+    image: selenium/standalone-chromium
+    container_name: atlas-selenium
+    shm_size: 2gb
+    ports:
+      - "7900:7900"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs http://localhost:4444/status | grep -Eq '\"ready\": *true' || exit 1"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+    networks:
+      - atlas
+
+  e2e-tests:
+    image: maven:3.9-eclipse-temurin-21
+    container_name: atlas-e2e-tests
+    working_dir: /suite
+    depends_on:
+      atlas-frontend:
+        condition: service_healthy
+      zap:
+        condition: service_healthy
+      selenium:
+        condition: service_healthy
+    environment:
+      ATLAS_URL: http://atlas-frontend:8080
+      SELENIUM_URL: http://selenium:4444
+      ZAP_URL: http://zap:8090
+      ZAP_ESCANEO_ACTIVO: ${ZAP_ESCANEO_ACTIVO:-true}
+      ZAP_CONTRASENA: ${ATLAS_ADMIN_PASSWORD:-Admin#Atlas2026}
+      EVIDENCIAS_DIR: target/evidencias
+    volumes:
+      - ./E2E:/suite
+      - m2:/root/.m2
+    command: >
+      mvn -B test -Dcucumber.filter.tags="${TAGS:-not @wip}"
+    networks:
+      - atlas
+
+volumes:
+  m2:

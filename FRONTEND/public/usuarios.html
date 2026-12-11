@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Atlas: registro y administración de usuarios.">
+    <title>Atlas · Usuarios</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+
+<nav class="navbar navbar-dark barra-atlas" aria-label="Navegación principal">
+    <div class="container-fluid px-3 gap-2">
+        <a class="navbar-brand" href="/clientes.html">Atlas</a>
+        <ul class="navbar-nav flex-row flex-wrap gap-3 me-auto">
+            <li class="nav-item"><a id="nav-clientes" class="nav-link" href="/clientes.html">Clientes</a></li>
+            <li class="nav-item solo-admin" hidden><a id="nav-usuarios" class="nav-link active" aria-current="page" href="/usuarios.html">Usuarios</a></li>
+            <li class="nav-item solo-admin" hidden><a id="nav-auditoria" class="nav-link" href="/auditoria.html">Auditoría</a></li>
+        </ul>
+        <div class="d-flex align-items-center flex-wrap gap-3 text-white">
+            <span>Usuario: <strong id="usuario-actual"></strong></span>
+            <span>Rol: <strong id="rol-actual"></strong></span>
+            <button id="btn-salir" type="button" class="btn btn-outline-light">Cerrar sesión</button>
+        </div>
+    </div>
+</nav>
+
+<main class="container py-4">
+    <h1 class="mb-3">Usuarios</h1>
+
+    <div id="mensaje" class="mensaje alert" role="alert" aria-live="polite" hidden></div>
+
+    <div id="contenido-admin">
+        <section class="card mb-4" aria-labelledby="titulo-usuarios">
+            <div class="card-body">
+                <h2 id="titulo-usuarios" class="h4">Usuarios registrados</h2>
+                <div class="table-responsive">
+                    <table id="tabla-usuarios" class="table table-striped align-middle">
+                        <caption class="visually-hidden">Usuarios del sistema</caption>
+                        <thead>
+                        <tr>
+                            <th scope="col">Usuario</th>
+                            <th scope="col">Nombre</th>
+                            <th scope="col">Rol</th>
+                            <th scope="col">Estado</th>
+                            <th scope="col">Acciones</th>
+                        </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section class="card mb-4" aria-labelledby="titulo-registro">
+            <div class="card-body">
+                <h2 id="titulo-registro" class="h4">Registrar usuario</h2>
+                <p class="nota">La contraseña debe tener entre 12 y 72 caracteres, con mayúscula, minúscula,
+                    número y símbolo, y no puede contener el nombre de usuario.</p>
+                <div id="mensaje-form-usuario" class="mensaje alert" role="alert" aria-live="assertive" hidden></div>
+                <form id="form-usuario" novalidate>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label for="nombreUsuario" class="form-label">Nombre de usuario</label>
+                            <input id="nombreUsuario" name="nombreUsuario" type="text" class="form-control"
+                                   maxlength="30" autocomplete="off" required>
+                            <span id="error-nombreUsuario" class="error-campo"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="nombreCompleto" class="form-label">Nombre completo</label>
+                            <input id="nombreCompleto" name="nombreCompleto" type="text" class="form-control"
+                                   maxlength="100" required>
+                            <span id="error-nombreCompleto" class="error-campo"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="contrasenaNueva" class="form-label">Contraseña inicial</label>
+                            <input id="contrasenaNueva" name="contrasena" type="password" class="form-control"
+                                   maxlength="72" autocomplete="new-password" required>
+                            <span id="error-contrasena" class="error-campo"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="rol" class="form-label">Rol</label>
+                            <select id="rol" name="rol" class="form-select" required>
+                                <option value="EDITOR">EDITOR (solo lectura)</option>
+                                <option value="ADMIN">ADMIN (administración completa)</option>
+                            </select>
+                            <span id="error-rol" class="error-campo"></span>
+                        </div>
+                    </div>
+                    <button id="btn-registrar-usuario" type="submit" class="btn btn-primary mt-3">Registrar usuario</button>
+                </form>
+            </div>
+        </section>
+    </div>
+</main>
+
+<script src="/js/api.js"></script>
+<script src="/js/usuarios.js"></script>
+</body>
+</html>

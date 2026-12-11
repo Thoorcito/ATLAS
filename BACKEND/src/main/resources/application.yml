@@ -1,0 +1,68 @@
+server:
+  port: 8080
+  error:
+    # Nunca exponer trazas ni mensajes internos al cliente (NFR-SEG-6)
+    include-stacktrace: never
+    include-message: never
+
+spring:
+  application:
+    name: atlas-backend
+  datasource:
+    # En Docker Compose estas variables vienen del archivo .env (ver docker-compose.yml).
+    # sslMode=REQUIRED: la conexión entre el backend y MySQL viaja cifrada.
+    url: ${ATLAS_DB_URL:jdbc:mysql://localhost:3306/atlas?sslMode=REQUIRED&serverTimezone=UTC}
+    username: ${ATLAS_DB_USUARIO:atlas}
+    password: ${ATLAS_DB_PASSWORD:}
+    hikari:
+      maximum-pool-size: 10
+  jpa:
+    open-in-view: false
+    hibernate:
+      # El esquema lo administra Flyway (migraciones versionadas); Hibernate no lo modifica.
+      ddl-auto: none
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+        type:
+          # Los Instant se guardan en columnas TIMESTAMP (UTC), iguales en MySQL y en H2
+          preferred_instant_jdbc_type: TIMESTAMP
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+# Documentación de la API: http://localhost:8081/docs (o /docs a través del frontend)
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /docs
+    operations-sorter: method
+    tags-sorter: alpha
+
+# Solo se expone la salud del servicio (para Docker y el monitoreo), sin detalles internos
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+
+atlas:
+  jwt:
+    # Secreto Base64 de al menos 256 bits. Si no se define, se genera uno aleatorio al arrancar.
+    secret: ${ATLAS_JWT_SECRET:}
+    minutos: 15
+  usuarios:
+    # Credenciales de demostración SOLO para el ambiente QA local / CI.
+    admin-password: ${ATLAS_ADMIN_PASSWORD:Admin#Atlas2026}
+    editor-password: ${ATLAS_EDITOR_PASSWORD:Editor#Atlas2026}
+  datos-demo: ${ATLAS_DATOS_DEMO:true}
+
+logging:
+  level:
+    cl.duoc.atlas: INFO
+    AUDITORIA: INFO

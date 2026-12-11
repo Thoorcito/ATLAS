@@ -1,0 +1,190 @@
+/*
+ * Atlas - estilos propios sobre Bootstrap 5.3 (servido localmente, sin CDN).
+ * Criterios de usabilidad del ERS para adultos mayores (NFR-USAB): texto base de 18 px, contraste
+ * WCAG 2.1 AA, objetivos táctiles de 48 px y foco visible. Sin estilos en línea (CSP style-src 'self').
+ */
+:root {
+    --atlas-azul: #1f5fb8;
+    --atlas-azul-oscuro: #174a90;
+    --atlas-noche: #1b2a41;
+    --atlas-gris: #4a5a70;
+    --atlas-fondo: #f4f8fd;
+    --atlas-rojo: #b3261e;
+    --atlas-rojo-oscuro: #8c1d17;
+    --bs-body-color: #1b2a41;
+    --bs-body-bg: #f4f8fd;
+    --bs-link-color: #174a90;
+    --bs-link-color-rgb: 23, 74, 144;
+    --bs-link-hover-color: #0f3466;
+    --bs-secondary-color: #4a5a70;
+}
+
+html {
+    font-size: 112.5%; /* 18 px */
+}
+
+body {
+    line-height: 1.55;
+}
+
+:focus-visible {
+    outline: 3px solid #f2a900 !important;
+    outline-offset: 2px;
+}
+
+/* Botones de 48 px de alto y colores con contraste AA */
+.btn {
+    min-height: 48px;
+    font-weight: 600;
+}
+
+.btn-primary {
+    --bs-btn-bg: var(--atlas-azul);
+    --bs-btn-border-color: var(--atlas-azul);
+    --bs-btn-hover-bg: var(--atlas-azul-oscuro);
+    --bs-btn-hover-border-color: var(--atlas-azul-oscuro);
+    --bs-btn-active-bg: var(--atlas-azul-oscuro);
+    --bs-btn-disabled-bg: var(--atlas-gris);
+    --bs-btn-disabled-border-color: var(--atlas-gris);
+}
+
+.btn-danger {
+    --bs-btn-bg: var(--atlas-rojo);
+    --bs-btn-border-color: var(--atlas-rojo);
+    --bs-btn-hover-bg: var(--atlas-rojo-oscuro);
+    --bs-btn-hover-border-color: var(--atlas-rojo-oscuro);
+    --bs-btn-active-bg: var(--atlas-rojo-oscuro);
+}
+
+.btn-outline-secondary {
+    --bs-btn-color: var(--atlas-noche);
+    --bs-btn-border-color: var(--atlas-gris);
+    --bs-btn-hover-bg: var(--atlas-noche);
+    --bs-btn-hover-border-color: var(--atlas-noche);
+}
+
+.btn-outline-light {
+    --bs-btn-hover-color: var(--atlas-noche);
+}
+
+.form-control,
+.form-select {
+    min-height: 48px;
+    border-color: #7d8ca3;
+}
+
+.form-label {
+    font-weight: 600;
+}
+
+/* Barra superior */
+.barra-atlas {
+    background: var(--atlas-noche);
+}
+
+.barra-atlas .navbar-brand {
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+.barra-atlas .nav-link {
+    color: #ffffff;
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+}
+
+.barra-atlas .nav-link.active,
+.barra-atlas .nav-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 6px;
+}
+
+/* Login */
+.pagina-login {
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--atlas-noche) 0%, #274063 60%, var(--atlas-azul) 100%);
+}
+
+.tarjeta-login {
+    max-width: 460px;
+}
+
+.marca {
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    background: var(--atlas-azul);
+}
+
+/* Tablas */
+.table {
+    --bs-table-bg: #ffffff;
+}
+
+.table th {
+    color: var(--atlas-noche);
+    background: #e6eefb;
+}
+
+.acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+/* Insignias de estado (texto oscuro sobre fondo claro: contraste AA) */
+.estado {
+    display: inline-block;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    font-weight: 700;
+    border: 1px solid transparent;
+}
+
+.estado-activo {
+    color: #14532d;
+    background: #e3f4ea;
+    border-color: #1e7a4c;
+}
+
+.estado-por_vencer {
+    color: #6b4400;
+    background: #fff3d6;
+    border-color: #8a5a00;
+}
+
+.estado-expirado,
+.estado-inactivo {
+    color: #8c1d17;
+    background: #fdeaea;
+    border-color: #b3261e;
+}
+
+/* Mensajes: se muestran con role="alert" para lectores de pantalla */
+.mensaje {
+    margin-bottom: 1rem;
+}
+
+.error-campo {
+    color: var(--atlas-rojo);
+    font-size: 0.9rem;
+    min-height: 1.2rem;
+    display: block;
+}
+
+dialog {
+    border: none;
+    border-radius: 12px;
+    padding: 1.5rem;
+    max-width: 520px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+}
+
+dialog::backdrop {
+    background: rgba(27, 42, 65, 0.6);
+}
+
+.nota {
+    color: var(--atlas-gris);
+}

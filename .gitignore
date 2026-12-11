@@ -1,0 +1,14 @@
+# Secretos locales
+.env
+
+# Compilación y reportes
+**/target/
+**/*.log
+**/.scannerwork/
+
+# IDE y sistema operativo
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,19 @@
+# Política de Snyk (.snyk) - EFT
+#
+# Con la migración a Spring Boot 4.1 (cierre de INC-12) se eliminaron las 10 excepciones de la
+# EP3: eran CVE transitivos de Tomcat, Jackson 2 y Spring Framework 6 que solo se corregían
+# cambiando de rama. El JWT ahora usa Gson, por lo que el proyecto ya no arrastra Jackson 2.
+#
+# Reglas de gobierno (plan de mantenimiento del informe EFT):
+#   - Toda excepción nueva requiere: ID, motivo, responsable y fecha de vencimiento (máximo 6 meses).
+#   - Al vencer, Snyk vuelve a fallar el pipeline (política fail-closed).
+#   - El job de Snyk reporta cuántas vulnerabilidades están aceptadas aquí.
+#
+# Formato de una excepción (ejemplo comentado):
+#   SNYK-JAVA-EJEMPLO-0000000:
+#     - '*':
+#         reason: Motivo y mitigación. Responsable: Nombre Apellido.
+#         expires: 2027-06-30T00:00:00.000Z
+version: v1.25.0
+ignore: {}
+patch: {}

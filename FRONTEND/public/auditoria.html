@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Atlas: registro de auditoría del sistema.">
+    <title>Atlas · Auditoría</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+
+<nav class="navbar navbar-dark barra-atlas" aria-label="Navegación principal">
+    <div class="container-fluid px-3 gap-2">
+        <a class="navbar-brand" href="/clientes.html">Atlas</a>
+        <ul class="navbar-nav flex-row flex-wrap gap-3 me-auto">
+            <li class="nav-item"><a id="nav-clientes" class="nav-link" href="/clientes.html">Clientes</a></li>
+            <li class="nav-item solo-admin" hidden><a id="nav-usuarios" class="nav-link" href="/usuarios.html">Usuarios</a></li>
+            <li class="nav-item solo-admin" hidden><a id="nav-auditoria" class="nav-link active" aria-current="page" href="/auditoria.html">Auditoría</a></li>
+        </ul>
+        <div class="d-flex align-items-center flex-wrap gap-3 text-white">
+            <span>Usuario: <strong id="usuario-actual"></strong></span>
+            <span>Rol: <strong id="rol-actual"></strong></span>
+            <button id="btn-salir" type="button" class="btn btn-outline-light">Cerrar sesión</button>
+        </div>
+    </div>
+</nav>
+
+<main class="container py-4">
+    <h1 class="mb-3">Auditoría</h1>
+
+    <div id="mensaje" class="mensaje alert" role="alert" aria-live="polite" hidden></div>
+
+    <div id="contenido-admin">
+        <p class="nota">Registro de las acciones del sistema. Por diseño no contiene datos personales
+            de los clientes (Ley 19.628 y Ley 21.719): solo quién, qué, sobre qué recurso y cuándo.</p>
+
+        <section class="card mb-4" aria-labelledby="titulo-filtro">
+            <div class="card-body">
+                <h2 id="titulo-filtro" class="h4">Filtrar</h2>
+                <form id="form-filtro" class="row g-3 align-items-end">
+                    <div class="col-md-9">
+                        <label for="filtro-accion" class="form-label">Acción</label>
+                        <select id="filtro-accion" class="form-select">
+                            <option value="">Todas las acciones</option>
+                            <option value="LOGIN_EXITOSO">Inicio de sesión exitoso</option>
+                            <option value="LOGIN_FALLIDO">Inicio de sesión fallido</option>
+                            <option value="LOGIN_BLOQUEADO">Cuenta bloqueada</option>
+                            <option value="LOGOUT">Cierre de sesión</option>
+                            <option value="CREAR_USUARIO">Usuario creado</option>
+                            <option value="ACTIVAR_USUARIO">Usuario activado</option>
+                            <option value="DESACTIVAR_USUARIO">Usuario desactivado</option>
+                            <option value="CREAR_CLIENTE">Cliente creado</option>
+                            <option value="EDITAR_CLIENTE">Cliente editado</option>
+                            <option value="ELIMINAR_CLIENTE">Cliente eliminado</option>
+                            <option value="CREAR_CONTRATO">Contrato creado</option>
+                            <option value="EDITAR_CONTRATO">Contrato editado</option>
+                            <option value="ELIMINAR_CONTRATO">Contrato eliminado</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <button id="btn-filtrar" type="submit" class="btn btn-primary w-100">Filtrar</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <section class="card mb-4" aria-labelledby="titulo-eventos">
+            <div class="card-body">
+                <h2 id="titulo-eventos" class="h4">Eventos</h2>
+                <div class="table-responsive">
+                    <table id="tabla-auditoria" class="table table-striped align-middle">
+                        <caption class="visually-hidden">Eventos de auditoría, del más reciente al más antiguo</caption>
+                        <thead>
+                        <tr>
+                            <th scope="col">Fecha y hora</th>
+                            <th scope="col">Usuario</th>
+                            <th scope="col">Acción</th>
+                            <th scope="col">Recurso</th>
+                            <th scope="col">Id</th>
+                        </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+                <p id="sin-eventos" class="nota" hidden>No hay eventos para el filtro seleccionado.</p>
+                <div class="d-flex align-items-center gap-3">
+                    <button id="btn-anterior" type="button" class="btn btn-outline-secondary">Anterior</button>
+                    <span id="info-pagina" aria-live="polite"></span>
+                    <button id="btn-siguiente" type="button" class="btn btn-outline-secondary">Siguiente</button>
+                </div>
+            </div>
+        </section>
+    </div>
+</main>
+
+<script src="/js/api.js"></script>
+<script src="/js/auditoria.js"></script>
+</body>
+</html>
