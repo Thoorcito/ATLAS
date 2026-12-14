@@ -83,7 +83,7 @@ jobs:
           cache: maven
 
       - name: Analizar code smells con PMD
-        run: mvn --batch-mode pmd:check
+        run: mvn --batch-mode compile pmd:check
 
       - name: Subir reporte de PMD
         if: always()
