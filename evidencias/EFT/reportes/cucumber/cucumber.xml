@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Cucumber" time="338.296" tests="24" skipped="0" failures="0" errors="0">
+<testcase classname="Inicio y cierre de sesión desde el navegador (RF-1, NFR-SEG-9)" name="El administrador inicia sesión y ve el listado de clientes" time="4.841">
+<system-out><![CDATA[
+Dado que abro la página de inicio de sesión.................................passed
+Cuando inicio sesión como "admin" con la contraseña "Admin#Atlas2026".......passed
+Entonces veo la página de clientes..........................................passed
+Y el encabezado muestra el rol "ADMIN"......................................passed
+]]></system-out>
+</testcase>
+<testcase classname="Inicio y cierre de sesión desde el navegador (RF-1, NFR-SEG-9)" name="Credenciales incorrectas muestran un mensaje genérico" time="2.092">
+<system-out><![CDATA[
+Dado que abro la página de inicio de sesión.................................passed
+Cuando inicio sesión como "admin" con la contraseña "ClaveIncorrecta#1".....passed
+Entonces veo el mensaje "Usuario o contraseña incorrectos"..................passed
+Y sigo en la página de inicio de sesión.....................................passed
+]]></system-out>
+</testcase>
+<testcase classname="Inicio y cierre de sesión desde el navegador (RF-1, NFR-SEG-9)" name="Cinco intentos fallidos bloquean temporalmente la cuenta" time="6.04">
+<system-out><![CDATA[
+Dado que abro la página de inicio de sesión.................................passed
+Cuando fallo el inicio de sesión 5 veces con el usuario "intruso.e2e".......passed
+Y inicio sesión como "intruso.e2e" con la contraseña "OtraClave#2"..........passed
+Entonces veo un mensaje que contiene "Demasiados intentos fallidos".........passed
+]]></system-out>
+</testcase>
+<testcase classname="Inicio y cierre de sesión desde el navegador (RF-1, NFR-SEG-9)" name="Después de cerrar sesión no se puede volver al listado" time="2.709">
+<system-out><![CDATA[
+Dado que inicié sesión como "admin" con la contraseña "Admin#Atlas2026".....passed
+Cuando cierro la sesión.....................................................passed
+Entonces veo un mensaje que contiene "Sesión cerrada".......................passed
+Y al abrir directamente la página de clientes vuelvo al inicio de sesión....passed
+Y el token anterior es rechazado por la API con estado 401..................passed
+]]></system-out>
+</testcase>
+<testcase classname="Gestión de clientes desde el navegador (RF-4, RB-1, RB-4)" name="Registrar un cliente con un RUT válido" time="3.998">
+<system-out><![CDATA[
+Dado que inicié sesión como "admin" con la contraseña "Admin#Atlas2026".....passed
+Cuando registro un cliente llamado "Comercial E2E" con un RUT válido nuevo..passed
+Entonces veo un mensaje que contiene "registrado correctamente".............passed
+Y el cliente "Comercial E2E" aparece en el listado..........................passed
+]]></system-out>
+</testcase>
+<testcase classname="Gestión de clientes desde el navegador (RF-4, RB-1, RB-4)" name="Rechazar datos inválidos con un mensaje claro en español - #1.1" time="2.575">
+<system-out><![CDATA[
+Dado que inicié sesión como "admin" con la contraseña "Admin#Atlas2026".....passed
+Cuando intento registrar un cliente con RUT "12.345.678-9", nombre "Cliente RUT Malo" y teléfono "+56911112222".passed
+Entonces el formulario muestra el error "dígito verificador incorrecto".....passed
+]]></system-out>
+</testcase>
+<testcase classname="Gestión de clientes desde el navegador (RF-4, RB-1, RB-4)" name="Rechazar datos inválidos con un mensaje claro en español - #1.2" time="2.583">
+<system-out><![CDATA[
+Dado que inicié sesión como "admin" con la contraseña "Admin#Atlas2026".....passed
+Cuando intento registrar un cliente con RUT "12.345.678-5", nombre "Cliente Fono" y teléfono "123".passed
+Entonces el formulario muestra el error "El teléfono debe tener entre 8 y 12 dígitos".passed
+]]></system-out>
+</testcase>
+<testcase classname="Gestión de clientes desde el navegador (RF-4, RB-1, RB-4)" name="Buscar clientes por nombre" time="3.228">
+<system-out><![CDATA[
+Dado que inicié sesión como "admin" con la contraseña "Admin#Atlas2026".....passed
+Cuando busco clientes con el texto "Espiga".................................passed
+Entonces el listado muestra solo 1 cliente..................................passed
+Y el cliente "Panadería La Espiga" aparece en el listado....................passed
+]]></system-out>
+</testcase>
+<testcase classname="Gestión de clientes desde el navegador (RF-4, RB-1, RB-4)" name="La eliminación exige confirmación y es lógica" time="7.107">
+<system-out><![CDATA[
+Dado que inicié sesión como "admin" con la contraseña "Admin#Atlas2026".....passed
+Dado que existe un cliente registrado llamado "Cliente Para Eliminar".......passed
+Cuando pido eliminar el cliente "Cliente Para Eliminar" y cancelo la confirmación.passed
+Entonces el cliente "Cliente Para Eliminar" aparece en el listado...........passed
+Cuando pido eliminar el cliente "Cliente Para Eliminar" y confirmo..........passed
+Entonces veo un mensaje que contiene "eliminado correctamente"..............passed
+Y el cliente "Cliente Para Eliminar" ya no aparece en el listado............passed
+]]></system-out>
+</testcase>
+<testcase classname="Contratos del cliente con su estado (RF-5, RB-3, RB-5, RB-6)" name="El estado de cada contrato se calcula con la fecha de término" time="3.404">
+<system-out><![CDATA[
+Dado que inicié sesión como "editor" con la contraseña "Editor#Atlas2026"...passed
+Cuando abro los contratos del cliente "Ferretería Los Andes"................passed
+Entonces el contrato "Suministro anual" tiene el estado "ACTIVO"............passed
+Y el contrato "Mantención de bodega" tiene el estado "POR VENCER"...........passed
+Y el formulario de contratos no está disponible.............................passed
+]]></system-out>
+</testcase>
+<testcase classname="Contratos del cliente con su estado (RF-5, RB-3, RB-5, RB-6)" name="El administrador registra un contrato y aparece con su estado" time="4.967">
+<system-out><![CDATA[
+Dado que inicié sesión como "admin" con la contraseña "Admin#Atlas2026".....passed
+Y que existe un cliente registrado llamado "Cliente Contratos E2E"..........passed
+Cuando abro los contratos del cliente "Cliente Contratos E2E"...............passed
+Y registro un contrato "Servicio E2E" que termina en 200 días por un monto de "1500000".passed
+Entonces veo un mensaje que contiene "registrado correctamente".............passed
+Y el contrato "Servicio E2E" tiene el estado "ACTIVO".......................passed
+]]></system-out>
+</testcase>
+<testcase classname="Contratos del cliente con su estado (RF-5, RB-3, RB-5, RB-6)" name="Rechazar contratos con fechas o montos inválidos - #1.1" time="3.131">
+<system-out><![CDATA[
+Dado que inicié sesión como "admin" con la contraseña "Admin#Atlas2026".....passed
+Cuando abro los contratos del cliente "Ferretería Los Andes"................passed
+Y registro un contrato "Contrato Inválido" que termina en -5 días por un monto de "1000".passed
+Entonces el formulario de contratos muestra el error "no puede ser anterior".passed
+]]></system-out>
+</testcase>
+<testcase classname="Contratos del cliente con su estado (RF-5, RB-3, RB-5, RB-6)" name="Rechazar contratos con fechas o montos inválidos - #1.2" time="3.016">
+<system-out><![CDATA[
+Dado que inicié sesión como "admin" con la contraseña "Admin#Atlas2026".....passed
+Cuando abro los contratos del cliente "Ferretería Los Andes"................passed
+Y registro un contrato "Contrato Inválido" que termina en 30 días por un monto de "0".passed
+Entonces el formulario de contratos muestra el error "debe ser mayor que cero".passed
+]]></system-out>
+</testcase>
+<testcase classname="Controles de seguridad verificados desde el navegador (OWASP Top 10)" name="Un script en el nombre del cliente se rechaza y no se ejecuta (A03 XSS)" time="2.527">
+<system-out><![CDATA[
+Dado que inicié sesión como "admin" con la contraseña "Admin#Atlas2026".....passed
+Cuando intento registrar un cliente con RUT "11.111.111-1", nombre "<script>alert('xss')</script>" y teléfono "+56911112222".passed
+Entonces el formulario muestra el error "El nombre solo admite letras"......passed
+Y el navegador no ejecutó ningún script ni mostró alertas...................passed
+]]></system-out>
+</testcase>
+<testcase classname="Controles de seguridad verificados desde el navegador (OWASP Top 10)" name="Una inyección SQL en el buscador no expone otros clientes (A03 Inyección) - #1.1" time="2.441">
+<system-out><![CDATA[
+Dado que inicié sesión como "admin" con la contraseña "Admin#Atlas2026".....passed
+Cuando busco clientes con el texto "' OR '1'='1"............................passed
+Entonces el listado no muestra clientes.....................................passed
+Y la página no muestra errores internos del servidor........................passed
+]]></system-out>
+</testcase>
+<testcase classname="Controles de seguridad verificados desde el navegador (OWASP Top 10)" name="Una inyección SQL en el buscador no expone otros clientes (A03 Inyección) - #1.2" time="2.35">
+<system-out><![CDATA[
+Dado que inicié sesión como "admin" con la contraseña "Admin#Atlas2026".....passed
+Cuando busco clientes con el texto "%' UNION SELECT 1,2,3 --"...............passed
+Entonces el listado no muestra clientes.....................................passed
+Y la página no muestra errores internos del servidor........................passed
+]]></system-out>
+</testcase>
+<testcase classname="Controles de seguridad verificados desde el navegador (OWASP Top 10)" name="El editor no ve acciones de escritura y la API rechaza si las fuerza (A01)" time="1.74">
+<system-out><![CDATA[
+Dado que inicié sesión como "editor" con la contraseña "Editor#Atlas2026"...passed
+Entonces no veo el formulario de registro ni los botones de eliminar........passed
+Y si fuerzo la creación de un cliente desde el navegador la API responde 403.passed
+]]></system-out>
+</testcase>
+<testcase classname="Controles de seguridad verificados desde el navegador (OWASP Top 10)" name="El editor no puede ver usuarios ni auditoría (A01)" time="1.921">
+<system-out><![CDATA[
+Dado que inicié sesión como "editor" con la contraseña "Editor#Atlas2026"...passed
+Entonces no veo en el menú las opciones de usuarios ni de auditoría.........passed
+Cuando abro directamente la página de auditoría.............................passed
+Entonces veo un mensaje que contiene "Su rol no tiene permiso"..............passed
+Y no se muestra ningún evento de auditoría..................................passed
+Y si consulto "/api/v1/auditoria" desde el navegador la API responde 403....passed
+Y si consulto "/api/v1/usuarios" desde el navegador la API responde 403.....passed
+]]></system-out>
+</testcase>
+<testcase classname="Controles de seguridad verificados desde el navegador (OWASP Top 10)" name="Sin sesión no se puede abrir el listado de clientes (A07)" time="0.995">
+<system-out><![CDATA[
+Cuando abro directamente la página de clientes sin haber iniciado sesión....passed
+Entonces sigo en la página de inicio de sesión..............................passed
+Y veo un mensaje que contiene "Debe iniciar sesión".........................passed
+]]></system-out>
+</testcase>
+<testcase classname="Controles de seguridad verificados desde el navegador (OWASP Top 10)" name="Las páginas se entregan con cabeceras de seguridad (A05)" time="0.593">
+<system-out><![CDATA[
+Cuando consulto las cabeceras de la página de inicio de sesión..............passed
+Entonces la cabecera "Content-Security-Policy" contiene "script-src 'self'".passed
+Y la cabecera "Content-Security-Policy" contiene "frame-ancestors 'none'"...passed
+Y la cabecera "X-Frame-Options" es "DENY"...................................passed
+Y la cabecera "X-Content-Type-Options" es "nosniff".........................passed
+]]></system-out>
+</testcase>
+<testcase classname="Registro y administración de usuarios (RF-2, RF-3)" name="El administrador registra un usuario que luego puede iniciar sesión" time="4.546">
+<system-out><![CDATA[
+Dado que inicié sesión como "admin" con la contraseña "Admin#Atlas2026".....passed
+Cuando registro un usuario nuevo "e2e.usuario" con la contraseña "Usuario#E2e2027" y el rol "EDITOR".passed
+Entonces veo un mensaje que contiene "registrado correctamente".............passed
+Y el usuario "e2e.usuario" aparece en el listado de usuarios como "ACTIVO"..passed
+Cuando cierro la sesión.....................................................passed
+Y inicio sesión como "e2e.usuario" con la contraseña "Usuario#E2e2027"......passed
+Entonces veo la página de clientes..........................................passed
+Y el encabezado muestra el rol "EDITOR".....................................passed
+]]></system-out>
+</testcase>
+<testcase classname="Registro y administración de usuarios (RF-2, RF-3)" name="Una contraseña débil se rechaza indicando qué le falta" time="2.339">
+<system-out><![CDATA[
+Dado que inicié sesión como "admin" con la contraseña "Admin#Atlas2026".....passed
+Cuando registro un usuario nuevo "e2e.debil" con la contraseña "corta" y el rol "EDITOR".passed
+Entonces el formulario de usuarios muestra el error "no cumple la política".passed
+]]></system-out>
+</testcase>
+<testcase classname="Registro y administración de usuarios (RF-2, RF-3)" name="Un usuario desactivado ya no puede iniciar sesión" time="5.328">
+<system-out><![CDATA[
+Dado que inicié sesión como "admin" con la contraseña "Admin#Atlas2026".....passed
+Y que existe un usuario "e2e.inactivo" con la contraseña "Inactivo#E2e2027".passed
+Cuando desactivo al usuario "e2e.inactivo"..................................passed
+Entonces el usuario "e2e.inactivo" aparece en el listado de usuarios como "INACTIVO".passed
+Cuando cierro la sesión.....................................................passed
+Y inicio sesión como "e2e.inactivo" con la contraseña "Inactivo#E2e2027"....passed
+Entonces veo el mensaje "Usuario o contraseña incorrectos"..................passed
+]]></system-out>
+</testcase>
+<testcase classname="Registro de auditoría (RF-6, Ley 19.628)" name="Registrar un cliente queda en la auditoría sin datos personales" time="4.397">
+<system-out><![CDATA[
+Dado que inicié sesión como "admin" con la contraseña "Admin#Atlas2026".....passed
+Y que existe un cliente registrado llamado "Cliente Auditado E2E"...........passed
+Cuando abro la auditoría filtrada por la acción "CREAR_CLIENTE".............passed
+Entonces el primer evento es "CREAR_CLIENTE" del usuario "admin"............passed
+Y la auditoría no muestra el nombre del cliente "Cliente Auditado E2E"......passed
+]]></system-out>
+</testcase>
+</testsuite>

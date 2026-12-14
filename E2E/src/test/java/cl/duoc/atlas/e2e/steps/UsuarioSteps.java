@@ -55,7 +55,7 @@ public class UsuarioSteps {
         Ui.filaUsuario(nombre)
             .orElseThrow(() -> new AssertionError("No se encontró el usuario " + nombre));
     Ui.limpiarMensajes();
-    fila.findElement(By.cssSelector(".btn-cambiar-estado")).click();
+    Ui.clicElemento(fila.findElement(By.cssSelector(".btn-cambiar-estado")));
     Ui.esperarMensajeQueContiene("desactivado correctamente");
     Ui.esperarCarga();
   }

@@ -48,7 +48,7 @@ public class ZapHook {
       zap.excluirDelEscaneo(".*/api/v1/auth/.*");
       zap.excluirDelEscaneo(".*/api/v1/usuarios/.*/estado.*");
       zap.agregarCabeceraAutorizacion(tokenAdmin());
-      zap.spider(objetivo + "/app/index.html", Duration.ofMinutes(3));
+      zap.spider(objetivo + "/index.html", Duration.ofMinutes(3));
       zap.escaneoActivo(objetivo, 10);
       zap.esperarEscaneoPasivo(Duration.ofMinutes(2));
     }

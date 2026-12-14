@@ -92,7 +92,27 @@ public final class Ui {
   }
 
   public static void clic(By elemento) {
-    espera().until(ExpectedConditions.elementToBeClickable(elemento)).click();
+    clicElemento(espera().until(ExpectedConditions.elementToBeClickable(elemento)));
+  }
+
+  /**
+   * Centra el elemento en la ventana antes del clic. En Chrome headless el área visible real es
+   * menor que la que informa el navegador, y los botones al final de la página quedaban fuera de
+   * ella (ElementClickInterceptedException "not clickable at point"). El desplazamiento se hace con
+   * behavior 'instant' porque Bootstrap activa scroll-behavior: smooth y, con desplazamiento suave,
+   * el clic ocurría antes de que la página terminara de moverse. Se agrega un espacio vacío al final
+   * del body, solo durante la prueba, para que también las páginas cortas puedan desplazarse. Si
+   * otro elemento real tapara el botón, Selenium igual lo detectaría ("Other element would receive
+   * the click").
+   */
+  public static void clicElemento(WebElement elemento) {
+    js(
+        "if (!document.getElementById('e2e-espacio')) {"
+            + " const d = document.createElement('div'); d.id = 'e2e-espacio';"
+            + " d.style.height = '600px'; document.body.appendChild(d); }"
+            + " arguments[0].scrollIntoView({behavior: 'instant', block: 'center', inline: 'nearest'});",
+        elemento);
+    elemento.click();
   }
 
   public static String urlActual() {
@@ -188,7 +208,7 @@ public final class Ui {
     WebElement fila =
         filaCliente(nombre)
             .orElseThrow(() -> new AssertionError("No se encontró el cliente " + nombre));
-    fila.findElement(BTN_ELIMINAR).click();
+    clicElemento(fila.findElement(BTN_ELIMINAR));
     espera().until(ExpectedConditions.visibilityOfElementLocated(DIALOGO));
   }
 
@@ -226,7 +246,7 @@ public final class Ui {
 
   public static void registrarUsuario(String nombre, String contrasena, String rol) {
     escribir(By.id("nombreUsuario"), nombre);
-    escribir(By.id("nombreCompleto"), "Usuario de Prueba E2E");
+    escribir(By.id("nombreCompleto"), "Usuario de Prueba Automatizada");
     escribir(By.id("contrasenaNueva"), contrasena);
     new Select(d().findElement(By.id("rol")))
         .selectByValue(rol);

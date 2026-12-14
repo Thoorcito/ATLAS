@@ -5,7 +5,7 @@
   (atlas-db, atlas-backend y atlas-frontend).
 
   Ejecutar con Docker Compose (recomendado, desde la raíz del proyecto):
-    docker compose -f docker-compose.yml -f docker-compose.e2e.yml up --build --abort-on-container-exit --exit-code-from e2e-tests
+    (comando completo en el README, seccion 3.2)
   Ejecutar en local (Chrome + Atlas levantado en 8080):   mvn test
   Filtrar por etiqueta:                         mvn test -Dcucumber.filter.tags="@seguridad"
   Verificar que cada paso tenga su step:        mvn test -Dcucumber.execution.dry-run=true

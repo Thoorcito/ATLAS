@@ -98,11 +98,11 @@ public class ClienteSteps {
   public void abrirContratos(String alias) {
     String nombre = Contexto.nombreReal(alias);
     Ui.buscar(nombre);
-    Ui.filaCliente(nombre)
-        .orElseThrow(() -> new AssertionError("No se encontro el cliente " + nombre))
-        .findElement(Ui.VER_CONTRATOS)
-        .click();
-    Ui.esperarUrl("/app/contratos.html");
+    Ui.clicElemento(
+        Ui.filaCliente(nombre)
+            .orElseThrow(() -> new AssertionError("No se encontro el cliente " + nombre))
+            .findElement(Ui.VER_CONTRATOS));
+    Ui.esperarUrl(Ui.PAGINA_CONTRATOS);
     Ui.esperarCarga();
   }
 
