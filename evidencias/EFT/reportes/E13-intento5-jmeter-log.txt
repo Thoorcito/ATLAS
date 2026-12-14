@@ -1,0 +1,388 @@
+23s
+Run docker compose up -d --build --wait --wait-timeout 300
+ Image mysql:8.4 Pulling 
+ 70d17fb929f0 Pulling fs layer 0B
+ 4a474cbbca80 Pulling fs layer 0B
+ 8acca03bca52 Pulling fs layer 0B
+ 32785181df94 Pulling fs layer 0B
+ 856508f7edef Pulling fs layer 0B
+ 51bf5a4ee339 Pulling fs layer 0B
+ 14ebe452d8f4 Pulling fs layer 0B
+ ab3fdfa7a225 Pulling fs layer 0B
+ 3eb24cccd949 Pulling fs layer 0B
+ 37f7c69a0814 Pulling fs layer 0B
+ 856508f7edef Download complete 0B
+ 8acca03bca52 Download complete 0B
+ 32785181df94 Download complete 0B
+ 14ebe452d8f4 Download complete 0B
+ ab3fdfa7a225 Downloading 7.34MB
+ 70d17fb929f0 Download complete 0B
+ 51bf5a4ee339 Download complete 0B
+ 3eb24cccd949 Download complete 0B
+ 37f7c69a0814 Downloading 30.41MB
+ 4a474cbbca80 Downloading 4.194MB
+ ab3fdfa7a225 Downloading 23.07MB
+ 37f7c69a0814 Downloading 55.57MB
+ 4a474cbbca80 Downloading 28.31MB
+ 1b7c5ae040d1 Download complete 0B
+ f033f85e7a0a Downloading 6.291MB
+ 37f7c69a0814 Downloading 72.35MB
+ 4a474cbbca80 Download complete 0B
+ ab3fdfa7a225 Downloading 41.94MB
+ 4a474cbbca80 Extracting 1B
+ ab3fdfa7a225 Download complete 0B
+ f033f85e7a0a Download complete 0B
+ 37f7c69a0814 Downloading 96.47MB
+ 4a474cbbca80 Extracting 1B
+ 37f7c69a0814 Downloading 132.4MB
+ 4a474cbbca80 Extracting 1B
+ 37f7c69a0814 Download complete 0B
+ 4a474cbbca80 Extracting 1B
+ 4a474cbbca80 Extracting 1B
+ 4a474cbbca80 Extracting 1B
+ 4a474cbbca80 Pull complete 0B
+ 856508f7edef Pull complete 0B
+ 8acca03bca52 Pull complete 0B
+ 32785181df94 Pull complete 0B
+ 14ebe452d8f4 Pull complete 0B
+ 51bf5a4ee339 Pull complete 0B
+ ab3fdfa7a225 Extracting 1B
+ ab3fdfa7a225 Extracting 1B
+ ab3fdfa7a225 Extracting 1B
+ ab3fdfa7a225 Extracting 1B
+ ab3fdfa7a225 Extracting 1B
+ ab3fdfa7a225 Extracting 1B
+ 3eb24cccd949 Pull complete 0B
+ ab3fdfa7a225 Pull complete 0B
+ 37f7c69a0814 Extracting 1B
+ 37f7c69a0814 Extracting 1B
+ 37f7c69a0814 Extracting 1B
+ 37f7c69a0814 Extracting 1B
+ 37f7c69a0814 Extracting 1B
+ 37f7c69a0814 Extracting 1B
+ 37f7c69a0814 Extracting 1B
+ 37f7c69a0814 Extracting 1B
+ 37f7c69a0814 Extracting 1B
+ 37f7c69a0814 Extracting 1B
+ 37f7c69a0814 Extracting 1B
+ 37f7c69a0814 Extracting 2B
+ 37f7c69a0814 Extracting 2B
+ 37f7c69a0814 Extracting 2B
+ 37f7c69a0814 Extracting 2B
+ 37f7c69a0814 Extracting 2B
+ 37f7c69a0814 Extracting 2B
+ 37f7c69a0814 Extracting 2B
+ 37f7c69a0814 Extracting 2B
+ 37f7c69a0814 Extracting 2B
+ 37f7c69a0814 Extracting 3B
+ 37f7c69a0814 Extracting 3B
+ 70d17fb929f0 Pull complete 0B
+ 37f7c69a0814 Pull complete 0B
+ Image mysql:8.4 Pulled 
+ Image atlas-backend:2.0.0 Building 
+ Image atlas-frontend:2.0.0 Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.02kB done
+#1 DONE 0.0s
+
+#2 [atlas-backend internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.27kB done
+#2 DONE 0.0s
+
+#3 [atlas-frontend internal] load build definition from Dockerfile
+#3 transferring dockerfile: 1.43kB done
+#3 DONE 0.0s
+
+#4 [atlas-frontend] resolve image config for docker-image://docker.io/docker/dockerfile:1
+#4 ...
+
+#5 [auth] docker/dockerfile:pull token for registry-1.docker.io
+#5 DONE 0.0s
+
+#4 [atlas-frontend] resolve image config for docker-image://docker.io/docker/dockerfile:1
+#4 DONE 0.8s
+
+#6 [atlas-backend] docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#6 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 done
+#6 sha256:03f648a05b5780c2a0e4b43c93eb1838c6b9b32131b25f4199f42a788d106315 14.68MB / 15.19MB 0.2s
+#6 sha256:03f648a05b5780c2a0e4b43c93eb1838c6b9b32131b25f4199f42a788d106315 15.19MB / 15.19MB 0.2s done
+#6 extracting sha256:03f648a05b5780c2a0e4b43c93eb1838c6b9b32131b25f4199f42a788d106315 0.1s done
+#6 extracting sha256:03f648a05b5780c2a0e4b43c93eb1838c6b9b32131b25f4199f42a788d106315 0.1s done
+#6 DONE 0.3s
+
+#7 [atlas-backend internal] load metadata for docker.io/library/maven:3.9-eclipse-temurin-21
+#7 ...
+
+#8 [auth] library/eclipse-temurin:pull token for registry-1.docker.io
+#8 DONE 0.0s
+
+#9 [auth] library/nginx:pull token for registry-1.docker.io
+#9 DONE 0.0s
+
+#10 [auth] library/maven:pull token for registry-1.docker.io
+#10 DONE 0.0s
+
+#11 [atlas-backend internal] load metadata for docker.io/library/eclipse-temurin:21-jre-alpine
+#11 DONE 0.7s
+
+#12 [atlas-frontend internal] load metadata for docker.io/library/nginx:1.30.8-alpine
+#12 DONE 0.7s
+
+#7 [atlas-backend internal] load metadata for docker.io/library/maven:3.9-eclipse-temurin-21
+#7 DONE 0.7s
+
+#13 [atlas-backend internal] load .dockerignore
+#13 transferring context: 94B done
+#13 DONE 0.0s
+
+#14 [atlas-frontend internal] load .dockerignore
+#14 transferring context: 2B done
+#14 DONE 0.0s
+
+#15 [atlas-frontend internal] load build context
+#15 transferring context: 294.00kB done
+#15 DONE 0.0s
+
+#16 [atlas-backend internal] load build context
+#16 transferring context: 230.07kB done
+#16 DONE 0.0s
+
+#17 [atlas-backend stage-1 1/4] FROM docker.io/library/eclipse-temurin:21-jre-alpine@sha256:5d7689f47d670aca766b9503a70bccc2d73b4eb9221ae8f714ae958313c4ce70
+#17 resolve docker.io/library/eclipse-temurin:21-jre-alpine@sha256:5d7689f47d670aca766b9503a70bccc2d73b4eb9221ae8f714ae958313c4ce70 0.0s done
+#17 sha256:2db787ed6893691295d0621cc1eef284322e32579d35485522037222b0656ad6 2.46kB / 2.46kB 0.1s done
+#17 sha256:7c3a5aabfc1c1e68cd531da3cbb8ebaaafc5555be34c42d4b28a6c8759d6f17b 127B / 127B 0.1s done
+#17 sha256:89406ef15e5060d1ed62be38f450c33ae6a7bee6e62288d1224878fb28ecee15 0B / 53.39MB 0.2s
+#17 sha256:cb99678e5a4c511e3ce1704bb2dab11f55fdcb4884a6cb5f7f1d0331af55ebda 0B / 19.45MB 0.2s
+#17 sha256:881fc932939efef04ca120ad44bbd2c0917851eb247aa4995428afb1e80ede17 0B / 3.85MB 0.2s
+#17 sha256:89406ef15e5060d1ed62be38f450c33ae6a7bee6e62288d1224878fb28ecee15 11.53MB / 53.39MB 0.3s
+#17 sha256:cb99678e5a4c511e3ce1704bb2dab11f55fdcb4884a6cb5f7f1d0331af55ebda 19.45MB / 19.45MB 0.3s done
+#17 sha256:881fc932939efef04ca120ad44bbd2c0917851eb247aa4995428afb1e80ede17 3.85MB / 3.85MB 0.2s done
+#17 extracting sha256:881fc932939efef04ca120ad44bbd2c0917851eb247aa4995428afb1e80ede17
+#17 sha256:89406ef15e5060d1ed62be38f450c33ae6a7bee6e62288d1224878fb28ecee15 53.39MB / 53.39MB 0.5s
+#17 extracting sha256:881fc932939efef04ca120ad44bbd2c0917851eb247aa4995428afb1e80ede17 0.1s done
+#17 extracting sha256:cb99678e5a4c511e3ce1704bb2dab11f55fdcb4884a6cb5f7f1d0331af55ebda
+#17 sha256:89406ef15e5060d1ed62be38f450c33ae6a7bee6e62288d1224878fb28ecee15 53.39MB / 53.39MB 0.5s done
+#17 extracting sha256:cb99678e5a4c511e3ce1704bb2dab11f55fdcb4884a6cb5f7f1d0331af55ebda 0.3s done
+#17 extracting sha256:89406ef15e5060d1ed62be38f450c33ae6a7bee6e62288d1224878fb28ecee15
+#17 ...
+
+#18 [atlas-frontend 1/5] FROM docker.io/library/nginx:1.30.8-alpine@sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3
+#18 resolve docker.io/library/nginx:1.30.8-alpine@sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3 0.0s done
+#18 sha256:b127155b7468a9639b8a508e849bf4a8cdd9cbe6c960ddb62381cc03fe7c6752 20.31MB / 20.31MB 0.2s done
+#18 sha256:4e8f70fb44a1cb0319c24d4d976222eac3e6349c497b411ea1c43f89ddf2df5c 1.40kB / 1.40kB 0.1s done
+#18 sha256:a15837cd02797909a490856082cd67a5bfff5ce5d47040cef79db4dd6dec7e93 1.21kB / 1.21kB 0.1s done
+#18 sha256:9ef7ac29ea91ed642e7c38d283b1a160f3495aacefb05cbbbc1d0ec5020b26f1 403B / 403B 0.1s done
+#18 sha256:0a2538e70241bba5e84b43c1f75b3486c473adcde07c6a597a9832f0cb5d8f28 963B / 963B 0.1s done
+#18 sha256:1744e1e40983ded3e58a36699312ea020289609eb194f736477af13003b0ca19 629B / 629B 0.1s done
+#18 sha256:6b9af336fec6bf10b7acd9efa877628437ecfe6ab03068369362469177b29542 4.36MB / 4.36MB 0.1s done
+#18 extracting sha256:6b9af336fec6bf10b7acd9efa877628437ecfe6ab03068369362469177b29542 0.1s done
+#18 extracting sha256:1744e1e40983ded3e58a36699312ea020289609eb194f736477af13003b0ca19 done
+#18 extracting sha256:0a2538e70241bba5e84b43c1f75b3486c473adcde07c6a597a9832f0cb5d8f28 done
+#18 extracting sha256:9ef7ac29ea91ed642e7c38d283b1a160f3495aacefb05cbbbc1d0ec5020b26f1 done
+#18 extracting sha256:a15837cd02797909a490856082cd67a5bfff5ce5d47040cef79db4dd6dec7e93 done
+#18 extracting sha256:4e8f70fb44a1cb0319c24d4d976222eac3e6349c497b411ea1c43f89ddf2df5c done
+#18 extracting sha256:b127155b7468a9639b8a508e849bf4a8cdd9cbe6c960ddb62381cc03fe7c6752 0.4s done
+#18 DONE 1.2s
+
+#19 [atlas-backend build 1/6] FROM docker.io/library/maven:3.9-eclipse-temurin-21@sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320
+#19 resolve docker.io/library/maven:3.9-eclipse-temurin-21@sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320 0.0s done
+#19 sha256:a466b9e11010eac13b4d1ac50894b683c5fbc95be50dc4dedcdec9c979f98f96 851B / 851B 0.1s done
+#19 sha256:405aa165b3ac61a5d93c2398a95cdd881401cceda86849dde23f6293310b70c0 154B / 154B 0.1s done
+#19 sha256:bd0bb49686d38ffc090c15f30d472cdb0354fb8cf46c03f21f4f2764d4e4efcd 24.96MB / 24.96MB 0.2s done
+#19 sha256:1bf7f7b7d02f74fa2a38d4325c84dcaf0e91faae8e30f221d86c841b0c4f6647 9.36MB / 9.36MB 0.2s done
+#19 sha256:49cf9009e0af3adc96baebc58dcde451a6858961e0c027ba7f7ba3075e7240ba 2.46kB / 2.46kB 0.2s done
+#19 sha256:f1408710f65cf2f33054c8d5b33ab1f5684c9ffcfc81bc01e550faec04fa9d0b 157B / 157B 0.1s done
+#19 sha256:c5b9275bc0db751e2d75dfe63b7fe841f35111d72e930782de032d5d13d45ab1 22.95MB / 22.95MB 0.2s done
+#19 sha256:07bad0cccfa15aac629986ee3771c057c7690f9ce635dda839f652e54c911318 158.12MB / 158.12MB 0.8s
+#19 sha256:edd1ed89f0d443580bd42e5a10cd8736aba5a3438b2a0645c2ebb50119bb0eba 29.76MB / 29.76MB 0.4s done
+#19 extracting sha256:edd1ed89f0d443580bd42e5a10cd8736aba5a3438b2a0645c2ebb50119bb0eba
+#19 sha256:07bad0cccfa15aac629986ee3771c057c7690f9ce635dda839f652e54c911318 158.12MB / 158.12MB 0.9s done
+#19 ...
+
+#17 [atlas-backend stage-1 1/4] FROM docker.io/library/eclipse-temurin:21-jre-alpine@sha256:5d7689f47d670aca766b9503a70bccc2d73b4eb9221ae8f714ae958313c4ce70
+#17 extracting sha256:89406ef15e5060d1ed62be38f450c33ae6a7bee6e62288d1224878fb28ecee15 1.0s done
+#17 extracting sha256:7c3a5aabfc1c1e68cd531da3cbb8ebaaafc5555be34c42d4b28a6c8759d6f17b done
+#17 extracting sha256:2db787ed6893691295d0621cc1eef284322e32579d35485522037222b0656ad6 done
+#17 DONE 1.7s
+
+#19 [atlas-backend build 1/6] FROM docker.io/library/maven:3.9-eclipse-temurin-21@sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320
+#19 extracting sha256:edd1ed89f0d443580bd42e5a10cd8736aba5a3438b2a0645c2ebb50119bb0eba 0.8s done
+#19 extracting sha256:c5b9275bc0db751e2d75dfe63b7fe841f35111d72e930782de032d5d13d45ab1
+#19 extracting sha256:c5b9275bc0db751e2d75dfe63b7fe841f35111d72e930782de032d5d13d45ab1 0.3s done
+#19 extracting sha256:07bad0cccfa15aac629986ee3771c057c7690f9ce635dda839f652e54c911318
+#19 extracting sha256:07bad0cccfa15aac629986ee3771c057c7690f9ce635dda839f652e54c911318 1.3s done
+#19 DONE 3.5s
+
+#20 [atlas-backend stage-1 2/4] RUN apk upgrade --no-cache && addgroup -S app && adduser -S app -G app
+#20 0.455 Preupgrading:
+#20 0.455 (1/2) Upgrading libapk (3.0.9-r0 -> 3.0.12-r0)
+#20 0.466 (2/2) Upgrading apk-tools (3.0.9-r0 -> 3.0.12-r0)
+#20 0.478 Executing busybox-1.37.0-r31.trigger
+#20 0.503 Continuing with the main upgrade transaction:
+#20 0.842 ( 1/11) Upgrading busybox (1.37.0-r31 -> 1.37.0-r32)
+#20 0.865   Executing busybox-1.37.0-r32.post-upgrade
+#20 1.090 ( 2/11) Upgrading busybox-binsh (1.37.0-r31 -> 1.37.0-r32)
+#20 1.100 ( 3/11) Upgrading libcrypto3 (3.5.9-r1 -> 3.5.10-r0)
+#20 1.138 ( 4/11) Upgrading libssl3 (3.5.9-r1 -> 3.5.10-r0)
+#20 1.152 ( 5/11) Upgrading ssl_client (1.37.0-r31 -> 1.37.0-r32)
+#20 1.160 ( 6/11) Upgrading zlib (1.3.2-r1 -> 1.4-r0)
+#20 1.170 ( 7/11) Upgrading libexpat (2.10.0-r0 -> 2.11.0-r0)
+#20 1.180 ( 8/11) Upgrading libffi (3.5.2-r1 -> 3.8.3-r0)
+#20 1.190 ( 9/11) Upgrading zstd-libs (1.5.7-r2 -> 1.6.0-r1)
+#20 1.204 (10/11) Upgrading sqlite-libs (3.53.4-r0 -> 3.54.1-r0)
+#20 1.224 (11/11) Upgrading openssl (3.5.9-r1 -> 3.5.10-r0)
+#20 1.240 Executing busybox-1.37.0-r32.trigger
+#20 1.243 Executing ca-certificates-20261020-r0.trigger
+#20 1.276 OK: 41.0 MiB in 73 packages
+#20 ...
+
+#19 [atlas-backend build 1/6] FROM docker.io/library/maven:3.9-eclipse-temurin-21@sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320
+#19 extracting sha256:f1408710f65cf2f33054c8d5b33ab1f5684c9ffcfc81bc01e550faec04fa9d0b 0.1s done
+#19 DONE 3.6s
+
+#19 [atlas-backend build 1/6] FROM docker.io/library/maven:3.9-eclipse-temurin-21@sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320
+#19 extracting sha256:49cf9009e0af3adc96baebc58dcde451a6858961e0c027ba7f7ba3075e7240ba 0.1s done
+#19 extracting sha256:bd0bb49686d38ffc090c15f30d472cdb0354fb8cf46c03f21f4f2764d4e4efcd
+#19 extracting sha256:bd0bb49686d38ffc090c15f30d472cdb0354fb8cf46c03f21f4f2764d4e4efcd 0.4s done
+#19 DONE 4.1s
+
+#21 [atlas-frontend 2/5] RUN apk upgrade --no-cache     && sed -i '/^user /d' /etc/nginx/nginx.conf     && sed -i 's,^pid .*,pid /tmp/nginx.pid;,' /etc/nginx/nginx.conf     && sed -i "/^http {/a \    proxy_temp_path /tmp/proxy_temp;\n    client_body_temp_path /tmp/client_temp;\n    fastcgi_temp_path /tmp/fastcgi_temp;\n    uwsgi_temp_path /tmp/uwsgi_temp;\n    scgi_temp_path /tmp/scgi_temp;\n" /etc/nginx/nginx.conf     && chown -R 101:0 /var/cache/nginx /etc/nginx     && chmod -R g+w /var/cache/nginx /etc/nginx
+#21 0.577 Preupgrading:
+#21 0.577 (1/2) Upgrading libapk (3.0.9-r0 -> 3.0.12-r0)
+#21 0.587 (2/2) Upgrading apk-tools (3.0.9-r0 -> 3.0.12-r0)
+#21 0.596 Executing busybox-1.37.0-r31.trigger
+#21 0.614 Continuing with the main upgrade transaction:
+#21 1.008 ( 1/10) Upgrading busybox (1.37.0-r31 -> 1.37.0-r32)
+#21 1.033   Executing busybox-1.37.0-r32.post-upgrade
+#21 1.043 ( 2/10) Upgrading busybox-binsh (1.37.0-r31 -> 1.37.0-r32)
+#21 1.053 ( 3/10) Upgrading libcrypto3 (3.5.9-r1 -> 3.5.10-r0)
+#21 1.116 ( 4/10) Upgrading libssl3 (3.5.9-r1 -> 3.5.10-r0)
+#21 1.132 ( 5/10) Upgrading ssl_client (1.37.0-r31 -> 1.37.0-r32)
+#21 1.139 ( 6/10) Upgrading zlib (1.3.2-r1 -> 1.4-r0)
+#21 1.148 ( 7/10) Upgrading zstd-libs (1.5.7-r2 -> 1.6.0-r1)
+#21 1.162 ( 8/10) Upgrading libexpat (2.10.0-r0 -> 2.11.0-r0)
+#21 1.171 ( 9/10) Upgrading xz-libs (5.8.4-r0 -> 5.8.5-r0)
+#21 1.181 (10/10) Upgrading libxml2 (2.13.9-r3 -> 2.13.9-r5)
+#21 1.200 Executing busybox-1.37.0-r32.trigger
+#21 1.203 Executing ca-certificates-20261020-r0.trigger
+#21 1.230 OK: 59.1 MiB in 71 packages
+#21 ...
+
+#19 [atlas-backend build 1/6] FROM docker.io/library/maven:3.9-eclipse-temurin-21@sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320
+#19 extracting sha256:1bf7f7b7d02f74fa2a38d4325c84dcaf0e91faae8e30f221d86c841b0c4f6647 0.1s done
+#19 extracting sha256:a466b9e11010eac13b4d1ac50894b683c5fbc95be50dc4dedcdec9c979f98f96 0.1s done
+#19 DONE 4.3s
+
+#21 [atlas-frontend 2/5] RUN apk upgrade --no-cache     && sed -i '/^user /d' /etc/nginx/nginx.conf     && sed -i 's,^pid .*,pid /tmp/nginx.pid;,' /etc/nginx/nginx.conf     && sed -i "/^http {/a \    proxy_temp_path /tmp/proxy_temp;\n    client_body_temp_path /tmp/client_temp;\n    fastcgi_temp_path /tmp/fastcgi_temp;\n    uwsgi_temp_path /tmp/uwsgi_temp;\n    scgi_temp_path /tmp/scgi_temp;\n" /etc/nginx/nginx.conf     && chown -R 101:0 /var/cache/nginx /etc/nginx     && chmod -R g+w /var/cache/nginx /etc/nginx
+#21 DONE 3.1s
+
+#19 [atlas-backend build 1/6] FROM docker.io/library/maven:3.9-eclipse-temurin-21@sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320
+#19 extracting sha256:405aa165b3ac61a5d93c2398a95cdd881401cceda86849dde23f6293310b70c0 0.1s done
+#19 DONE 4.4s
+
+#22 [atlas-frontend 3/5] COPY nginx/default.conf /etc/nginx/conf.d/default.conf
+#22 ...
+
+#23 [atlas-backend build 2/6] WORKDIR /app
+#23 DONE 1.3s
+
+#20 [atlas-backend stage-1 2/4] RUN apk upgrade --no-cache && addgroup -S app && adduser -S app -G app
+#20 DONE 3.9s
+
+#22 [atlas-frontend 3/5] COPY nginx/default.conf /etc/nginx/conf.d/default.conf
+#22 DONE 1.3s
+
+#24 [atlas-backend stage-1 3/4] WORKDIR /app
+#24 DONE 0.0s
+
+#25 [atlas-frontend 4/5] COPY nginx/cabeceras-seguridad.conf /etc/nginx/snippets/cabeceras-seguridad.conf
+#25 DONE 0.0s
+
+#26 [atlas-backend build 3/6] COPY pom.xml checkstyle.xml pmd-ruleset.xml spotbugs-exclude.xml ./
+#26 DONE 0.0s
+
+#27 [atlas-frontend 5/5] COPY public/ /usr/share/nginx/html/
+#27 DONE 0.0s
+
+#28 [atlas-frontend] exporting to image
+#28 exporting layers
+#28 exporting layers 0.4s done
+#28 exporting manifest sha256:d5aa7a8a483766a0ae7119d9ead14483fc8137dd8c4d59c300083178119ebfc0 done
+#28 exporting config sha256:ab6486e9175d70bdb10e27dedde414d1d07e2e291aea46bee8df7dca8a2f8a6e done
+#28 exporting attestation manifest sha256:b8404837b86d80393ec5c214a80bde36bc4eb3333ad0a7c9cee0f85993fded32 done
+#28 exporting manifest list sha256:1f3a6a3055365d189c6b2a1ee69d0cf0025f129146c3c27d340777b7ee9a53b1 done
+#28 naming to docker.io/library/atlas-frontend:2.0.0 done
+#28 unpacking to docker.io/library/atlas-frontend:2.0.0 0.1s done
+#28 DONE 0.5s
+
+#29 [atlas-frontend] resolving provenance for metadata file
+#29 DONE 0.0s
+
+#30 [atlas-backend build 4/6] RUN mvn -q -B dependency:go-offline -DskipTests || true
+#30 1.434 [ERROR] [ERROR] Some problems were encountered while processing the POMs:
+#30 1.434 [FATAL] Non-resolvable parent POM for cl.duoc:atlas-backend:2.0.0: The following artifacts could not be resolved: org.springframework.boot:spring-boot-starter-parent:pom:4.1.3 (absent): Could not find artifact org.springframework.boot:spring-boot-starter-parent:pom:4.1.3 in central (https://repo.maven.apache.org/maven2) and 'parent.relativePath' points at no local POM @ line 12, column 13
+#30 1.434  @ 
+#30 1.435 [ERROR] The build could not read 1 project -> [Help 1]
+#30 1.435 [ERROR]   
+#30 1.435 [ERROR]   The project cl.duoc:atlas-backend:2.0.0 (/app/pom.xml) has 1 error
+#30 1.435 [ERROR]     Non-resolvable parent POM for cl.duoc:atlas-backend:2.0.0: The following artifacts could not be resolved: org.springframework.boot:spring-boot-starter-parent:pom:4.1.3 (absent): Could not find artifact org.springframework.boot:spring-boot-starter-parent:pom:4.1.3 in central (https://repo.maven.apache.org/maven2) and 'parent.relativePath' points at no local POM @ line 12, column 13 -> [Help 2]
+#30 1.435 [ERROR] 
+#30 1.436 [ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+#30 1.436 [ERROR] Re-run Maven using the -X switch to enable full debug logging.
+#30 1.436 [ERROR] 
+#30 1.436 [ERROR] For more information about the errors and possible solutions, please read the following articles:
+#30 1.436 [ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/ProjectBuildingException
+#30 1.436 [ERROR] [Help 2] http://cwiki.apache.org/confluence/display/MAVEN/UnresolvableModelException
+#30 DONE 1.5s
+
+#31 [atlas-backend build 5/6] COPY src ./src
+#31 DONE 0.0s
+
+#32 [atlas-backend build 6/6] RUN mvn -q -B -DskipTests -Dspotless.skip=true -Dcheckstyle.skip=true package
+#32 1.024 [ERROR] [ERROR] Some problems were encountered while processing the POMs:
+#32 1.024 [FATAL] Non-resolvable parent POM for cl.duoc:atlas-backend:2.0.0: The following artifacts could not be resolved: org.springframework.boot:spring-boot-starter-parent:pom:4.1.3 (absent): org.springframework.boot:spring-boot-starter-parent:pom:4.1.3 was not found in https://repo.maven.apache.org/maven2 during a previous attempt. This failure was cached in the local repository and resolution is not reattempted until the update interval of central has elapsed or updates are forced and 'parent.relativePath' points at no local POM @ line 12, column 13
+#32 1.024  @ 
+#32 1.025 [ERROR] The build could not read 1 project -> [Help 1]
+#32 1.025 [ERROR]   
+#32 1.025 [ERROR]   The project cl.duoc:atlas-backend:2.0.0 (/app/pom.xml) has 1 error
+#32 1.025 [ERROR]     Non-resolvable parent POM for cl.duoc:atlas-backend:2.0.0: The following artifacts could not be resolved: org.springframework.boot:spring-boot-starter-parent:pom:4.1.3 (absent): org.springframework.boot:spring-boot-starter-parent:pom:4.1.3 was not found in https://repo.maven.apache.org/maven2 during a previous attempt. This failure was cached in the local repository and resolution is not reattempted until the update interval of central has elapsed or updates are forced and 'parent.relativePath' points at no local POM @ line 12, column 13 -> [Help 2]
+#32 1.025 [ERROR] 
+#32 1.026 [ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+#32 1.027 [ERROR] Re-run Maven using the -X switch to enable full debug logging.
+#32 1.027 [ERROR] 
+#32 1.027 [ERROR] For more information about the errors and possible solutions, please read the following articles:
+#32 1.027 [ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/ProjectBuildingException
+#32 1.027 [ERROR] [Help 2] http://cwiki.apache.org/confluence/display/MAVEN/UnresolvableModelException
+#32 ERROR: process "/bin/sh -c mvn -q -B -DskipTests -Dspotless.skip=true -Dcheckstyle.skip=true package" did not complete successfully: exit code: 1
+------
+Dockerfile:12
+
+--------------------
+
+  10 |     RUN mvn -q -B dependency:go-offline -DskipTests || true
+
+  11 |     COPY src ./src
+
+  12 | >>> RUN mvn -q -B -DskipTests -Dspotless.skip=true -Dcheckstyle.skip=true package
+
+  13 |     
+
+  14 |     # ---- Etapa 2: imagen final mínima y sin root ----
+
+--------------------
+
+target atlas-backend: failed to solve: process "/bin/sh -c mvn -q -B -DskipTests -Dspotless.skip=true -Dcheckstyle.skip=true package" did not complete successfully: exit code: 1
+
+ > [atlas-backend build 6/6] RUN mvn -q -B -DskipTests -Dspotless.skip=true -Dcheckstyle.skip=true package:
+1.025 [ERROR]   
+1.025 [ERROR]   The project cl.duoc:atlas-backend:2.0.0 (/app/pom.xml) has 1 error
+1.025 [ERROR]     Non-resolvable parent POM for cl.duoc:atlas-backend:2.0.0: The following artifacts could not be resolved: org.springframework.boot:spring-boot-starter-parent:pom:4.1.3 (absent): org.springframework.boot:spring-boot-starter-parent:pom:4.1.3 was not found in https://repo.maven.apache.org/maven2 during a previous attempt. This failure was cached in the local repository and resolution is not reattempted until the update interval of central has elapsed or updates are forced and 'parent.relativePath' points at no local POM @ line 12, column 13 -> [Help 2]
+1.025 [ERROR] 
+1.026 [ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+1.027 [ERROR] Re-run Maven using the -X switch to enable full debug logging.
+1.027 [ERROR] 
+1.027 [ERROR] For more information about the errors and possible solutions, please read the following articles:
+1.027 [ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/ProjectBuildingException
+1.027 [ERROR] [Help 2] http://cwiki.apache.org/confluence/display/MAVEN/UnresolvableModelException
+------
+Error: Process completed with exit code 1.

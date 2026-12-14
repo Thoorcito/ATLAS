@@ -1,0 +1,128 @@
+5s
+4s
+49s
+14s
+11s
+Run aquasecurity/trivy-action@v0.36.0
+##[start-action display=Install Trivy;id=__aquasecurity_trivy-action_2.__aquasecurity_setup-trivy]
+Run aquasecurity/setup-trivy@3fb12ec12f41e471780db15c232d5dd185dcb514
+##[start-action display=Binary dir;id=__aquasecurity_trivy-action_2.__aquasecurity_setup-trivy.binary-dir]
+Run echo "dir=$HOME/.local/bin/trivy-bin" >> $GITHUB_OUTPUT
+##[end-action id=__aquasecurity_trivy-action_2.__aquasecurity_setup-trivy.binary-dir;outcome=success;conclusion=success;duration_ms=33]
+##[start-action display=Check the version for caching;id=__aquasecurity_trivy-action_2.__aquasecurity_setup-trivy.__run]
+##[end-action id=__aquasecurity_trivy-action_2.__aquasecurity_setup-trivy.__run;outcome=skipped;conclusion=skipped;duration_ms=0]
+##[start-action display=Restore Trivy binary from cache;id=__aquasecurity_trivy-action_2.__aquasecurity_setup-trivy.cache]
+Run actions/cache/restore@9255dc7a253b0ccc959486e2bca901246202afeb
+Cache hit for: trivy-binary-v0.70.0-Linux-X64
+Received 0 of 43744565 (0.0%), 0.0 MBs/sec
+Received 39550261 of 43744565 (90.4%), 18.9 MBs/sec
+Received 39550261 of 43744565 (90.4%), 12.6 MBs/sec
+Received 39550261 of 43744565 (90.4%), 9.4 MBs/sec
+Received 39550261 of 43744565 (90.4%), 7.5 MBs/sec
+Received 39550261 of 43744565 (90.4%), 6.3 MBs/sec
+Received 39550261 of 43744565 (90.4%), 5.4 MBs/sec
+Received 39550261 of 43744565 (90.4%), 4.7 MBs/sec
+Received 43744565 of 43744565 (100.0%), 5.2 MBs/sec
+Cache Size: ~42 MB (43744565 B)
+/usr/bin/tar -xf /home/runner/work/_temp/1d75624a-6add-465c-838b-6896e89ab947/cache.tzst -P -C /home/runner/work/ATLAS/ATLAS --use-compress-program unzstd
+Cache restored successfully
+Cache restored from key: trivy-binary-v0.70.0-Linux-X64
+##[end-action id=__aquasecurity_trivy-action_2.__aquasecurity_setup-trivy.cache;outcome=success;conclusion=success;duration_ms=9303]
+##[start-action display=Checkout install script;id=__aquasecurity_trivy-action_2.__aquasecurity_setup-trivy.__actions_checkout]
+##[end-action id=__aquasecurity_trivy-action_2.__aquasecurity_setup-trivy.__actions_checkout;outcome=skipped;conclusion=skipped;duration_ms=0]
+##[start-action display=Install Trivy;id=__aquasecurity_trivy-action_2.__aquasecurity_setup-trivy.__run_2]
+##[end-action id=__aquasecurity_trivy-action_2.__aquasecurity_setup-trivy.__run_2;outcome=skipped;conclusion=skipped;duration_ms=0]
+##[start-action display=Add Trivy binary to $GITHUB_PATH;id=__aquasecurity_trivy-action_2.__aquasecurity_setup-trivy.__run_3]
+Run echo /home/runner/.local/bin/trivy-bin >> $GITHUB_PATH
+##[end-action id=__aquasecurity_trivy-action_2.__aquasecurity_setup-trivy.__run_3;outcome=success;conclusion=success;duration_ms=6]
+##[start-action display=Save Trivy binary to cache;id=__aquasecurity_trivy-action_2.__aquasecurity_setup-trivy.__actions_cache]
+##[end-action id=__aquasecurity_trivy-action_2.__aquasecurity_setup-trivy.__actions_cache;outcome=skipped;conclusion=skipped;duration_ms=0]
+##[end-action id=__aquasecurity_trivy-action_2.__aquasecurity_setup-trivy;outcome=success;conclusion=success;duration_ms=9355]
+##[start-action display=Get current date;id=__aquasecurity_trivy-action_2.date]
+Run echo "date=$(date +'%Y-%m-%d')" >> $GITHUB_OUTPUT
+##[end-action id=__aquasecurity_trivy-action_2.date;outcome=success;conclusion=success;duration_ms=10]
+##[start-action display=Restore DB from cache;id=__aquasecurity_trivy-action_2.__actions_cache]
+Run actions/cache@27d5ce7f107fe9357f9df03efb73ab90386fccae
+Cache not found for input keys: cache-trivy-2026-12-14, cache-trivy-
+##[end-action id=__aquasecurity_trivy-action_2.__actions_cache;outcome=success;conclusion=success;duration_ms=333]
+##[start-action display=Set GitHub Path;id=__aquasecurity_trivy-action_2.__run]
+Run echo "$GITHUB_ACTION_PATH" >> $GITHUB_PATH
+##[end-action id=__aquasecurity_trivy-action_2.__run;outcome=success;conclusion=success;duration_ms=6]
+##[start-action display=Clear Trivy Envs file;id=__aquasecurity_trivy-action_2.__run_2]
+Run rm -f trivy_envs.txt
+##[end-action id=__aquasecurity_trivy-action_2.__run_2;outcome=success;conclusion=success;duration_ms=8]
+##[start-action display=Set Trivy environment variables;id=__aquasecurity_trivy-action_2.__run_3]
+Run # Note: There is currently no way to distinguish between undefined variables and empty strings in GitHub Actions.
+##[end-action id=__aquasecurity_trivy-action_2.__run_3;outcome=success;conclusion=success;duration_ms=10]
+##[start-action display=Run Trivy;id=__aquasecurity_trivy-action_2.__run_4]
+Run entrypoint.sh
+Running Trivy with options: trivy image atlas-frontend:2.0.0
+2026-12-14T06:18:42Z	INFO	[vuln] Vulnerability scanning is enabled
+2026-12-14T06:18:42Z	INFO	[secret] Secret scanning is enabled
+2026-12-14T06:18:42Z	INFO	[secret] If your scanning is slow, please try '--scanners vuln' to disable secret scanning
+2026-12-14T06:18:42Z	INFO	[secret] Please see https://trivy.dev/docs/v0.70/guide/scanner/secret#recommendation for faster secret detection
+2026-12-14T06:18:43Z	INFO	Detected OS	family="alpine" version="3.24.2"
+2026-12-14T06:18:43Z	WARN	This OS version is not on the EOL list	family="alpine" version="3.24"
+2026-12-14T06:18:43Z	INFO	[alpine] Detecting vulnerabilities...	os_version="3.24" repository="3.24" pkg_num=70
+2026-12-14T06:18:43Z	WARN	Using severities from other vendors for some vulnerabilities. Read https://trivy.dev/docs/v0.70/guide/scanner/vulnerability#severity-selection for details.
+
+📣 Notices:
+  - Version 0.77.0 of Trivy is now available, current version is 0.70.0
+
+To suppress version checks, run Trivy scans with the --skip-version-check flag
+
+
+Report Summary
+
+┌──────────────────────────────────────┬────────┬─────────────────┬─────────┐
+│                Target                │  Type  │ Vulnerabilities │ Secrets │
+├──────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ atlas-frontend:2.0.0 (alpine 3.24.2) │ alpine │        6        │    -    │
+└──────────────────────────────────────┴────────┴─────────────────┴─────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+
+
+For OSS Maintainers: VEX Notice
+--------------------------------
+If you're an OSS maintainer and Trivy has detected vulnerabilities in your project that you believe are not actually exploitable, consider issuing a VEX (Vulnerability Exploitability eXchange) statement.
+VEX allows you to communicate the actual status of vulnerabilities in your project, improving security transparency and reducing false positives for your users.
+Learn more and start using VEX: https://trivy.dev/docs/v0.70/guide/supply-chain/vex/repo#publishing-vex-documents
+
+To disable this notice, set the TRIVY_DISABLE_VEX_NOTICE environment variable.
+
+
+atlas-frontend:2.0.0 (alpine 3.24.2)
+====================================
+Total: 6 (HIGH: 2, CRITICAL: 4)
+
+┌─────────┬─────────────────┬──────────┬────────┬───────────────────┬───────────────┬────────────────────────────────────────────────────────────┐
+│ Library │  Vulnerability  │ Severity │ Status │ Installed Version │ Fixed Version │                           Title                            │
+├─────────┼─────────────────┼──────────┼────────┼───────────────────┼───────────────┼────────────────────────────────────────────────────────────┤
+│ nginx   │ CVE-2026-113425 │ CRITICAL │ fixed  │ 1.30.6-r1         │ 1.30.7-r0     │ nginx: NGINX use-after-free in worker process in the mail  │
+│         │                 │          │        │                   │               │ proxy server                                               │
+│         │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-113425                │
+│         ├─────────────────┤          │        │                   │               ├────────────────────────────────────────────────────────────┤
+│         │ CVE-2026-121810 │          │        │                   │               │ nginx: NGINX use-after-free in worker process when using   │
+│         │                 │          │        │                   │               │ HTTP/3                                                     │
+│         │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-121810                │
+│         ├─────────────────┤          │        │                   │               ├────────────────────────────────────────────────────────────┤
+│         │ CVE-2026-123007 │          │        │                   │               │ nginx: NGINX flow control window overflow in HTTP/2        │
+│         │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-123007                │
+│         ├─────────────────┤          │        │                   │               ├────────────────────────────────────────────────────────────┤
+│         │ CVE-2026-123633 │          │        │                   │               │ nginx: NGINX use-after-free in worker process when using   │
+│         │                 │          │        │                   │               │ HTTP/2                                                     │
+│         │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-123633                │
+│         ├─────────────────┼──────────┤        │                   │               ├────────────────────────────────────────────────────────────┤
+│         │ CVE-2026-118899 │ HIGH     │        │                   │               │ nginx: nginx: Denial of Service via crafted TLS connection │
+│         │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-118899                │
+│         ├─────────────────┤          │        │                   │               ├────────────────────────────────────────────────────────────┤
+│         │ CVE-2026-123634 │          │        │                   │               │ nginx: NGINX use-after-free condition in the resolver      │
+│         │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-123634                │
+└─────────┴─────────────────┴──────────┴────────┴───────────────────┴───────────────┴────────────────────────────────────────────────────────────┘
+Error: Process completed with exit code 1.
+##[end-action id=__aquasecurity_trivy-action_2.__run_4;outcome=failure;conclusion=failure;duration_ms=975]
+##[start-action display=Remove Trivy Envs file;id=__aquasecurity_trivy-action_2.__run_5]
+Run rm -f trivy_envs.txt
+##[end-action id=__aquasecurity_trivy-action_2.__run_5;outcome=success;conclusion=success;duration_ms=7]
