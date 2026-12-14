@@ -38,6 +38,10 @@ springdoc:
     path: /v3/api-docs
   swagger-ui:
     path: /docs
+    # Debe coincidir con la versión del webjar org.webjars:swagger-ui forzada en el pom.xml
+    # (5.36.0, DOMPurify >= 3.4.17). springdoc arma la ruta interna con este número; si no
+    # coincide, /docs y /swagger-ui/index.html responden 404.
+    version: 5.36.0
     operations-sorter: method
     tags-sorter: alpha
 
